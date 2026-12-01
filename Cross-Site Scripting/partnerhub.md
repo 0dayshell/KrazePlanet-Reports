@@ -1,8 +1,5 @@
 ## Blind XSS - PartnerHub Partner Portal
 
-## Title
-BLIND STORED XSS IN PARTNER APPLICATION FORM
-
 ## Description
 **Affected URL:** `https://partnerhub.pwnedbox.site/`
 
