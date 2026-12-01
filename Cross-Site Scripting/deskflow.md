@@ -25,15 +25,17 @@ Step 1: Submit the contact support form with payload `'"><script src=https://xss
 
 <img width="719" height="530" alt="image" src="https://github.com/user-attachments/assets/335ae7c4-d908-4d7e-ac76-635ca3526b2a" />
 
-Step 2: Log in to the admin panel, open the submitted ticket, and inspect the source code.
-
 <img width="707" height="509" alt="image" src="https://github.com/user-attachments/assets/60cbf882-7712-4f13-9798-67dc554ac57f" />
+
+Step 2: Log in to the admin panel, open the submitted ticket, and inspect the source code.
 
 <img width="718" height="464" alt="image" src="https://github.com/user-attachments/assets/951069f3-2174-400d-a5b3-4491b0b84729" />
 
+<img width="719" height="335" alt="image" src="https://github.com/user-attachments/assets/0d758af4-4464-48f4-a0e8-6c0001d1daca" />
+
 Step 3: Check the XSS callback dashboard for the captured request and session cookie.
 
-<img width="719" height="335" alt="image" src="https://github.com/user-attachments/assets/0d758af4-4464-48f4-a0e8-6c0001d1daca" />
+<img width="719" height="503" alt="image" src="https://github.com/user-attachments/assets/95d489fd-1e62-4d3a-bad2-42a25cd74c56" />
 
 Use the captured cookie to access the admin account.
 
