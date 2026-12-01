@@ -1,8 +1,5 @@
 ## Blind XSS - DeskFlow Help Center
 
-## Title
-BLIND STORED XSS IN CONTACT SUPPORT FORM
-
 ## Description
 **Affected URL:** `https://deskflow.pwnedbox.site/`
 
