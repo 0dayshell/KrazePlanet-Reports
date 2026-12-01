@@ -10,7 +10,7 @@ This is a security issue because the trusted domain name in the crafted link can
 ## Steps to Reproduce
 1. Open the application in a browser: `https://sso.pwnedbox.site/`
 2. Click the "Logout" option and observe it redirects via `/?action=logout&redirect_to=https://www.tumblr.com/dashboard`.
-3. Intercept the request and modify the `redirect_to` parameter, appending `\@bing.com` after the trusted domain: `https://sso.pwnedbox.site/?action=logout&redirect_to=https://www.tumblr.com\@bing.com`
+3. Intercept the request and modify the `redirect_to` parameter, appending `\@bing.com` after the trusted domain: `https://sso.pwnedbox.site/?action=logout&redirect_to=https://bing.com\@www.tumblr.com/`
 4. Run a number of payload variations via Intruder to identify the bypass pattern.
 5. Forward the request with the `bing.com\@` based payload and confirm that the browser redirects to the external domain (bing.com), confirming the open redirect.
 
@@ -23,12 +23,16 @@ Step 1: Check the logout functionality present
 Step 2: Intercept the logout request and observe the legitimate redirect to `https://www.tumblr.com/dashboard` via `redirect_to`.
 
 <img width="712" height="560" alt="image" src="https://github.com/user-attachments/assets/42320daa-d9e3-41a7-971c-2f5569119978" />
+<img width="689" height="203" alt="image" src="https://github.com/user-attachments/assets/e9822de2-8aa4-4d05-b386-c35ff71325cc" />
 
 Step 3 : Modify the `redirect_to` parameter and forward the request:
 ```
-https://sso.pwnedbox.site/?action=logout&redirect_to=https://www.tumblr.com\@bing.com
+https://sso.pwnedbox.site/?action=logout&redirect_to=https://bing.com\@www.tumblr.com/
 ```
-<img width="689" height="203" alt="image" src="https://github.com/user-attachments/assets/e9822de2-8aa4-4d05-b386-c35ff71325cc" />
+<img width="715" height="502" alt="image" src="https://github.com/user-attachments/assets/11feeae5-e913-47ab-9f4a-3908afe33c70" />
+
+
+<img width="712" height="536" alt="image" src="https://github.com/user-attachments/assets/a9c92577-ed94-43d0-be49-0700978952b1" />
 
 **Result:** The backslash-`@` payload causes the browser to parse `www.tumblr.com` as userinfo and `bing.com` as the actual host, redirecting to the external domain and bypassing the application's domain validation, confirming an open redirect vulnerability.
 
@@ -45,8 +49,3 @@ https://sso.pwnedbox.site/?action=logout&redirect_to=https://www.tumblr.com\@bin
 3. Avoid user-controlled redirect destinations entirely; use indirect reference maps (e.g., an ID mapped server-side to a fixed URL).
 4. If external redirects are required, display an interstitial warning page before redirecting.
 5. Log and monitor redirect parameter usage for anomalous characters (`@`, `\`, `//`) indicating bypass attempts.
-
-<img width="715" height="502" alt="image" src="https://github.com/user-attachments/assets/11feeae5-e913-47ab-9f4a-3908afe33c70" />
-
-
-<img width="712" height="536" alt="image" src="https://github.com/user-attachments/assets/a9c92577-ed94-43d0-be49-0700978952b1" />
