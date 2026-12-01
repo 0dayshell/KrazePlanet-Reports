@@ -26,9 +26,9 @@ Step 2: Log in to the admin panel, open the submitted ticket, and inspect the so
 
 <img width="719" height="517" alt="image" src="https://github.com/user-attachments/assets/97c42b25-3d62-46f6-a8ac-90a36a0958fa" />
 
-Step 3: Check the XSS callback dashboard for the captured request and session cookie.
-
 <img width="719" height="338" alt="image" src="https://github.com/user-attachments/assets/acfd5f99-f9ff-42fb-9cd5-d50ccca8db19" />
+
+Step 3: Check the XSS callback dashboard for the captured request and session cookie.
 
 <img width="959" height="497" alt="image" src="https://github.com/user-attachments/assets/d21ab72c-0541-48fb-b301-4a867697476e" />
 
