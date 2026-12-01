@@ -32,6 +32,10 @@ Step 3: Check the XSS callback dashboard for the captured request.
 
 <img width="959" height="461" alt="image" src="https://github.com/user-attachments/assets/c0a47286-f91e-4673-8ac3-e98c273a96a3" />
 
+<img width="753" height="248" alt="image" src="https://github.com/user-attachments/assets/25bd7c3b-31c4-4dc8-ad7b-9e61efa6cfd5" />
+
+Using the cookie captured attacker can access admin account and take control of the account.
+
 **Result:** The unsanitized payload is stored server-side and executes when viewed by the administrator, loading the external script and confirming a captured callback, demonstrating blind stored XSS.
 
 ## Impact
@@ -47,18 +51,3 @@ Step 3: Check the XSS callback dashboard for the captured request.
 3. Enforce a strict CSP to block loading of external scripts and inline script execution.
 4. Set `HttpOnly`, `Secure`, and `SameSite` flags on session cookies, especially for admin sessions.
 5. Treat all user-submitted content as untrusted, including in internal/admin-only views.
-
-
-Screenshot 6: DOM evidence showing injected HTML and an event handler executing in the admin page.
-
-<img width="753" height="248" alt="image" src="https://github.com/user-attachments/assets/25bd7c3b-31c4-4dc8-ad7b-9e61efa6cfd5" />
-
-impact
-
-
-remediation 
-
-
-
-
-
